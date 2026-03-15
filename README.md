@@ -1,15 +1,15 @@
 # Waste Classification Using Image Processing and ML
 
 ## Overview
-This project is a Streamlit web app for automatic waste image classification.
-It uses EfficientNet-B0 as a pretrained feature extractor and an SVM model for final prediction.
-The system is designed to help classify waste images into common recyclable and non-recyclable categories.
+This project is a Streamlit-based web application for waste image classification.
+It predicts the type of waste from an uploaded image by combining deep feature extraction with a machine learning classifier.
+The application uses EfficientNet-B0 to extract image features and a trained SVM model to classify the image into one of 10 waste categories.
 
 ## Objective
-The goal is to support smart waste segregation through image-based prediction.
-The project shows how deep learning features and machine learning can be combined in one practical application.
+The main objective of this project is to support smart waste segregation using image-based prediction.
+It demonstrates a practical hybrid approach where pretrained deep learning features are combined with a classical machine learning model.
 
-## Predicted Classes
+## Predicted Waste Classes
 - battery
 - biological
 - cardboard
@@ -21,14 +21,14 @@ The project shows how deep learning features and machine learning can be combine
 - shoes
 - trash
 
-## Workflow
-1. Upload an image in the Streamlit app.
-2. Convert the image to RGB and resize it to 224 x 224.
-3. Normalize the image using ImageNet preprocessing.
-4. Extract deep features with EfficientNet-B0.
-5. Pass the feature vector to the trained SVM model.
-6. Convert SVM scores to relative probabilities.
-7. Show the top class, full ranking, and exportable CSV results.
+## How the System Works
+1. The user uploads an image in JPG, JPEG, or PNG format.
+2. The image is converted to RGB format.
+3. The image is resized to 224 x 224 and normalized using ImageNet preprocessing values.
+4. EfficientNet-B0 extracts a 1280-dimensional feature vector.
+5. The saved SVM model reads the feature vector and computes class scores.
+6. Softmax is applied to convert scores into relative probabilities.
+7. The app displays the top class, confidence, ranked predictions, and a downloadable CSV file.
 
 ## Project Structure
 ```text
@@ -39,72 +39,65 @@ waste_app/
 |-- model/
 |   `-- SVM_best_model.pkl
 `-- utils/
-        |-- feature_extractor.py
-        `-- predictor.py
+		|-- feature_extractor.py
+		`-- predictor.py
 ```
 
-## File Summary
+## File Description
 ### app.py
-Main Streamlit app for upload, prediction, display, and CSV export.
+This is the main Streamlit application.
+It handles file upload, image preview, feature extraction, prediction display, and CSV export.
 
 ### utils/feature_extractor.py
-Loads pretrained EfficientNet-B0 and returns a 1280-dimensional feature vector.
+This module loads the pretrained EfficientNet-B0 model from torchvision.
+Its final classifier layer is removed so that the model returns feature vectors instead of class predictions.
 
 ### utils/predictor.py
-Loads the saved SVM model, stores class names, and returns prediction probabilities.
+This module loads the saved SVM model using joblib.
+It also stores the class names and converts model scores into probabilities.
 
 ### model/SVM_best_model.pkl
-Serialized trained model required for inference.
+This is the trained classification model used during inference.
 
 ## Features
-- image upload for JPG, JPEG, and PNG
-- uploaded image preview
-- top predicted class and confidence
-- top 3 predictions
-- full probability table
-- CSV download of results
+- Upload waste images through a browser interface
+- View the uploaded image before prediction
+- Get the top predicted waste class and confidence score
+- See top 3 predictions and full class ranking
+- Download prediction results as a CSV file
 
-## Technology Stack
-- Streamlit
-- PyTorch
-- Torchvision
-- scikit-learn
-- joblib
-- Pillow
-- NumPy
-- pandas
+## Dependencies
+The project uses the following Python packages:
 
-## Dependency Information
-The project dependencies listed in requirements.txt are:
+- streamlit: provides the web interface
+- torch: runs the EfficientNet-B0 feature extractor
+- torchvision: provides the pretrained model and image transforms
+- scikit-learn: supports the SVM model used for prediction
+- joblib: loads the serialized trained model
+- pillow: handles uploaded image files
+- numpy: manages feature arrays and probability calculations
+- pandas: creates tabular output and CSV export
 
-- streamlit: builds the web interface for image upload and result display
-- torch: runs the EfficientNet-B0 model for feature extraction
-- torchvision: provides the pretrained EfficientNet-B0 model and image transforms
-- scikit-learn: supports the SVM model used for classification
-- joblib: loads the saved SVM model file from disk
-- pillow: reads and converts uploaded image files
-- numpy: handles feature vectors and probability calculations
-- pandas: creates the prediction table and CSV export
-
-Install all dependencies with:
-
-```powershell
-pip install -r requirements.txt
-```
+These dependencies are listed in requirements.txt.
 
 ## Installation
+Create a virtual environment and install the required packages:
+
 ```powershell
 python -m venv venv
 venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-## Run
+## Run the Application
+Start the Streamlit app with:
+
 ```powershell
 streamlit run app.py
 ```
 
-Local URL:
+Then open the local URL shown in the terminal, usually:
+
 ```text
 http://localhost:8501
 ```
@@ -112,51 +105,51 @@ http://localhost:8501
 ## Input and Output
 ### Input
 - one waste image
-- formats: JPG, JPEG, PNG
+- supported formats: JPG, JPEG, PNG
 
 ### Output
-- predicted class
+- predicted waste category
 - confidence score
-- ranked probabilities
-- CSV file
+- ranked class probabilities
+- downloadable CSV file
 
 ## Limitations
-- results depend on the training data used to build the SVM model
-- the app assumes one dominant waste object in the image
-- probabilities are derived from SVM scores and are not fully calibrated
-- no training or evaluation pipeline is included in this repository
+- Prediction quality depends on the training data used to create the SVM model.
+- The application works best when a single dominant waste object appears in the image.
+- Displayed probabilities are relative values derived from SVM scores and are not fully calibrated probabilities.
+- This repository contains inference code only and does not include training or evaluation scripts.
 
-## Future Work
-- add training and evaluation scripts
-- include accuracy, precision, recall, and F1-score
-- support batch image prediction
-- add explainability methods such as Grad-CAM
-- prepare deployment configuration
+## Future Improvements
+- Add model training scripts
+- Add evaluation metrics such as accuracy, precision, recall, and F1-score
+- Support batch image classification
+- Add explainable AI methods such as Grad-CAM
+- Prepare deployment configuration for cloud hosting
 
-## How to Cite This Work
-If someone uses your paper or this project, they should cite it with full author and title details.
-Because the exact author list was not extracted from the PDF in this session, the templates below are ready to use and only need your real names, institution, venue, and year filled in.
+## Citation
+If someone uses your paper or this project, they can cite it using the templates below.
+Replace the placeholder author names and publication details with your final information.
 
 ### Paper Citation Template
-Author 1, Author 2, and Author 3, "Waste Classification using Image Processing and ML," Institution or Journal/Conference Name, Year.
+Author 1, Author 2, Author 3. "Waste Classification using Image Processing and ML." Institution, Journal, or Conference Name, 2026.
 
 ### Software Citation Template
-Author or Team Name, Waste Classification Using Image Processing and ML, Streamlit application with EfficientNet-B0 feature extraction and SVM classification, 2026.
+Author or Team Name. Waste Classification Using Image Processing and ML. Streamlit application using EfficientNet-B0 and SVM, 2026.
 
 ### BibTeX Template
 ```bibtex
 @article{waste_classification_2026,
-    author  = {Author One and Author Two and Author Three},
-    title   = {Waste Classification using Image Processing and ML},
-    journal = {Journal or Conference Name},
-    year    = {2026}
+	author  = {Author One and Author Two and Author Three},
+	title   = {Waste Classification using Image Processing and ML},
+	journal = {Journal or Conference Name},
+	year    = {2026}
 }
 
 @misc{waste_app_2026,
-    author = {Author or Team Name},
-    title  = {Waste Classification Using Image Processing and ML},
-    year   = {2026},
-    note   = {Streamlit app using EfficientNet-B0 and SVM}
+	author = {Author or Team Name},
+	title  = {Waste Classification Using Image Processing and ML},
+	year   = {2026},
+	note   = {Streamlit app using EfficientNet-B0 feature extraction and SVM classification}
 }
 ```
 
